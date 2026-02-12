@@ -66,7 +66,10 @@ const ChatBotApp = ({ onGoBack, chats, setChats, activeChat, setActiveChat, onNe
         },
         body: JSON.stringify({
           model: 'gpt-5-nano',
-          messages: [{ role: 'user', content: inputValue }],
+          messages: updatedMessages.map((msg) => ({
+            role: msg.type === 'prompt' ? 'user' : 'assistant',
+            content: msg.text,
+          })),
           // max_completion_tokens: 500,
         }),
       })
